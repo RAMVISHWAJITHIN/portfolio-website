@@ -8,8 +8,15 @@ export function initialFX() {
     lenis.start();
   }
   document.getElementsByTagName("main")[0].classList.add("main-active");
+  const themeId = document.documentElement.dataset.theme || "default";
+  const themeBackground =
+    themeId === "default"
+      ? "#0b080c"
+      : getComputedStyle(document.documentElement)
+          .getPropertyValue("--backgroundColor")
+          .trim() || "#0b080c";
   gsap.to("body", {
-    backgroundColor: "#0b080c",
+    backgroundColor: themeBackground,
     duration: 0.5,
     delay: 1,
   });

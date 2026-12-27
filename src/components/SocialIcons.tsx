@@ -1,6 +1,5 @@
 import {
   FaGithub,
-  FaInstagram,
   FaLinkedinIn,
   FaXTwitter,
 } from "react-icons/fa6";
@@ -75,18 +74,18 @@ const SocialIcons = () => {
             <FaXTwitter />
           </a>
         </span>
-        <span>
+        {/* <span>
           <a href={config.contact.instagram} target="_blank" rel="noopener noreferrer">
             <FaInstagram />
           </a>
-        </span>
+        </span> */}
       </div>
-      <a className="resume-button" href="#">
+      {/* <a className="resume-button" href="#">
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />
         </span>
-      </a>
+      </a> */}
     </div>
   );
 };

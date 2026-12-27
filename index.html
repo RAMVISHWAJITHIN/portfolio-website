@@ -1,15 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- <link rel="icon" type="image/svg+xml" href="/" /> -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Begin the desktop model download while the JavaScript initializes. -->
-    <link rel="preload" href="/models/character.enc" as="fetch" crossorigin="anonymous" media="(min-width: 1025px)" />
-    <title>Redoyanul Haque - AI Developer | Python Engineer</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- <link rel="icon" type="image/svg+xml" href="/" /> -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var themes = ["default","professional-light","professional-dark","corporate-blue","slate","midnight","amoled","graphite","deep-purple","cyberpunk","neon-green","dracula","sunset","ocean","forest","emerald","rose","lavender","cherry","solarized","minimal-white","warm-cream","soft-pastel","nordic","sandstone"];
+        var fonts = ["default","inter","poppins","roboto","space-grotesk","outfit","manrope","montserrat","nunito","lato","playfair-display","fira-code"];
+        var lightThemes = ["professional-light","rose","lavender","solarized","minimal-white","warm-cream","soft-pastel","nordic","sandstone"];
+        var theme = localStorage.getItem("portfolio_theme");
+        var font = localStorage.getItem("portfolio_font");
+        var nextTheme = themes.indexOf(theme) >= 0 ? theme : "default";
+        var nextFont = fonts.indexOf(font) >= 0 ? font : "default";
+        document.documentElement.setAttribute("data-theme", nextTheme);
+        document.documentElement.setAttribute("data-font", nextFont);
+        document.documentElement.setAttribute("data-scheme", lightThemes.indexOf(nextTheme) >= 0 ? "light" : "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Begin the desktop model download while the JavaScript initializes. -->
+  <link rel="preload" href="/models/character.enc" as="fetch" crossorigin="anonymous" media="(min-width: 1025px)" />
+
+  <title>Ramvishwajithin Porandla — AI Developer |Full-Stack Developer</title>
+
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

@@ -1,13 +1,18 @@
 .myworks-page {
   min-height: 100vh;
   background-color: var(--backgroundColor);
-  padding: 80px 40px;
+  padding: 112px 40px 80px;
   box-sizing: border-box;
 }
 
 .myworks-header {
   text-align: center;
   margin-bottom: 60px;
+}
+
+.myworks-header .navbar-actions {
+  justify-content: center;
+  margin: 0 0 18px;
 }
 
 .back-button {
@@ -132,7 +137,7 @@
 /* Responsive */
 @media only screen and (max-width: 768px) {
   .myworks-page {
-    padding: 60px 20px;
+    padding: 100px 20px 60px;
   }
 
   .myworks-header h1 {

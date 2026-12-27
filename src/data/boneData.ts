@@ -5,6 +5,8 @@ export const typingBoneNames = [
   // "footR",
   "shinL",
   "shinR",
+  "shoulderL",
+  "shoulderR",
   "forearmL",
   "forearmR",
   "handL",
@@ -56,3 +58,6 @@ export const typingBoneNames = [
 ];
 
 export const eyebrowBoneNames = ["eyebrow_L", "eyebrow_R"];
+
+// Bones owned by mouse tracking or GSAP scroll after the intro pose is reached.
+export const proceduralBoneNames = ["spine005", "spine006"];

@@ -1,12 +1,39 @@
 import * as THREE from "three";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+let screenLightInterval: number | undefined;
+let screenLightTimeline: gsap.core.Timeline | undefined;
+let charTimelines: gsap.core.Timeline[] = [];
+let careerTimeline: gsap.core.Timeline | undefined;
+
+const killTimeline = (timeline?: gsap.core.Timeline) => {
+  timeline?.scrollTrigger?.kill();
+  timeline?.kill();
+};
+
+export function clearCharTimelines() {
+  if (screenLightInterval) {
+    window.clearInterval(screenLightInterval);
+    screenLightInterval = undefined;
+  }
+  screenLightTimeline?.kill();
+  screenLightTimeline = undefined;
+  charTimelines.forEach(killTimeline);
+  charTimelines = [];
+  killTimeline(careerTimeline);
+  careerTimeline = undefined;
+}
 
 export function setCharTimeline(
   character: THREE.Object3D<THREE.Object3DEventMap> | null,
   camera: THREE.PerspectiveCamera
 ) {
   let intensity: number = 0;
-  setInterval(() => {
+  clearCharTimelines();
+  screenLightInterval = window.setInterval(() => {
     intensity = Math.random();
   }, 200);
   const tl1 = gsap.timeline({
@@ -36,6 +63,7 @@ export function setCharTimeline(
       invalidateOnRefresh: true,
     },
   });
+  charTimelines.push(tl1, tl2, tl3);
   let screenLight: any, monitor: any;
   character?.children.forEach((object: any) => {
     if (object.name === "Plane004") {
@@ -52,7 +80,7 @@ export function setCharTimeline(
       object.material.transparent = true;
       object.material.opacity = 0;
       object.material.emissive.set("#C8BFFF");
-      gsap.timeline({ repeat: -1, repeatRefresh: true }).to(object.material, {
+      screenLightTimeline = gsap.timeline({ repeat: -1, repeatRefresh: true }).to(object.material, {
         emissiveIntensity: () => intensity * 8,
         duration: () => Math.random() * 0.6,
         delay: () => Math.random() * 0.1,
@@ -127,13 +155,15 @@ export function setCharTimeline(
           end: "bottom top",
         },
       });
+      charTimelines.push(tM2);
       tM2.to(".what-box-in", { display: "flex", duration: 0.1, delay: 0 }, 0);
     }
   }
 }
 
 export function setAllTimeline() {
-  const careerTimeline = gsap.timeline({
+  killTimeline(careerTimeline);
+  careerTimeline = gsap.timeline({
     scrollTrigger: {
       trigger: ".career-section",
       start: "top 50%",

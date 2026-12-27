@@ -59,7 +59,7 @@ const Contact = () => {
   return (
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
-        <h3>{config.developer.fullName}</h3>
+        {/* <h3>{config.developer.fullName}</h3> */}
         <div className="contact-flex">
           <div className="contact-box">
             <h4>Email</h4>
@@ -102,7 +102,7 @@ const Contact = () => {
             >
               Twitter <MdArrowOutward />
             </a>
-            <a
+            {/* <a
               href={config.contact.facebook}
               target="_blank"
               rel="noopener noreferrer"
@@ -119,7 +119,7 @@ const Contact = () => {
               className="contact-social"
             >
               Instagram <MdArrowOutward />
-            </a>
+            </a> */}
           </div>
           <div className="contact-box">
             <h2>

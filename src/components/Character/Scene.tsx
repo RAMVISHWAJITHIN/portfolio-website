@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
@@ -12,6 +12,12 @@ import {
 } from "./utils/mouseUtils";
 import setAnimations from "./utils/animationUtils";
 import { setProgress } from "../Loading";
+import {
+  setCharTimeline,
+  setAllTimeline,
+  clearCharTimelines,
+} from "../utils/GsapScroll";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const Scene = () => {
   const canvasDiv = useRef<HTMLDivElement | null>(null);
@@ -19,9 +25,9 @@ const Scene = () => {
   const sceneRef = useRef(new THREE.Scene());
   const { setLoading } = useLoading();
 
-  const [character, setChar] = useState<THREE.Object3D | null>(null);
   useEffect(() => {
     if (canvasDiv.current) {
+      let cancelled = false;
       let rect = canvasDiv.current.getBoundingClientRect();
       let container = { width: rect.width, height: rect.height };
       const aspect = container.width / container.height;
@@ -46,7 +52,11 @@ const Scene = () => {
 
       let headBone: THREE.Object3D | null = null;
       let screenLight: any | null = null;
-      let mixer: THREE.AnimationMixer;
+      let mixer: THREE.AnimationMixer | undefined;
+      let loadedCharacter: THREE.Object3D | null = null;
+      let disposeAnimations: (() => void) | undefined;
+      let disposeHover: (() => void) | undefined;
+      let introTimeout: number | undefined;
 
       const clock = new THREE.Clock();
 
@@ -54,27 +64,38 @@ const Scene = () => {
       let progress = setProgress((value) => setLoading(value));
       const { loadCharacter } = setCharacter(renderer, scene, camera);
 
-      loadCharacter().then((gltf) => {
-        if (gltf) {
-          const animations = setAnimations(gltf);
-          hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
-          mixer = animations.mixer;
-          let character = gltf.scene;
-          setChar(character);
-          scene.add(character);
-          headBone = character.getObjectByName("spine006") || null;
-          screenLight = character.getObjectByName("screenlight") || null;
-          progress.loaded().then(() => {
-            setTimeout(() => {
-              light.turnOnLights();
-              animations.startIntro();
-            }, 2500);
-          });
-          window.addEventListener("resize", () =>
-            handleResize(renderer, camera, canvasDiv, character)
-          );
+      const onResize = () => {
+        if (loadedCharacter) {
+          handleResize(renderer, camera, canvasDiv, loadedCharacter);
         }
+      };
+
+      loadCharacter().then((gltf) => {
+        if (!gltf || cancelled) return;
+        const animations = setAnimations(gltf);
+        disposeHover = hoverDivRef.current
+          ? animations.hover(gltf, hoverDivRef.current)
+          : undefined;
+        disposeAnimations = animations.dispose;
+        mixer = animations.mixer;
+        let character = gltf.scene;
+        loadedCharacter = character;
+        scene.add(character);
+        setCharTimeline(character, camera);
+        setAllTimeline();
+        headBone = character.getObjectByName("spine006") || null;
+        screenLight = character.getObjectByName("screenlight") || null;
+        progress.loaded().then(() => {
+          if (cancelled) return;
+          introTimeout = window.setTimeout(() => {
+            if (cancelled) return;
+            light.turnOnLights();
+            animations.startIntro();
+          }, 2500);
+        });
+        window.addEventListener("resize", onResize);
       }).catch((error) => {
+        if (cancelled) return;
         console.error("Unable to load the 3D model", error);
         progress.clear();
       });
@@ -86,12 +107,13 @@ const Scene = () => {
         handleMouseMove(event, (x, y) => (mouse = { x, y }));
       };
       let debounce: number | undefined;
+      const onTouchMoveEvent = (event: TouchEvent) => {
+        handleTouchMove(event, (x, y) => (mouse = { x, y }));
+      };
       const onTouchStart = (event: TouchEvent) => {
         const element = event.target as HTMLElement;
-        debounce = setTimeout(() => {
-          element?.addEventListener("touchmove", (e: TouchEvent) =>
-            handleTouchMove(e, (x, y) => (mouse = { x, y }))
-          );
+        debounce = window.setTimeout(() => {
+          element?.addEventListener("touchmove", onTouchMoveEvent);
         }, 200);
       };
 
@@ -102,9 +124,7 @@ const Scene = () => {
         });
       };
 
-      document.addEventListener("mousemove", (event) => {
-        onMouseMove(event);
-      });
+      document.addEventListener("mousemove", onMouseMove);
       const landingDiv = document.getElementById("landingDiv");
       if (landingDiv) {
         landingDiv.addEventListener("touchstart", onTouchStart);
@@ -113,6 +133,10 @@ const Scene = () => {
       let animationFrame = 0;
       const animate = () => {
         animationFrame = requestAnimationFrame(animate);
+        const delta = clock.getDelta();
+        if (mixer) {
+          mixer.update(delta);
+        }
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -124,28 +148,34 @@ const Scene = () => {
           );
           light.setPointLight(screenLight);
         }
-        const delta = clock.getDelta();
-        if (mixer) {
-          mixer.update(delta);
-        }
         renderer.render(scene, camera);
       };
       animate();
       return () => {
+        cancelled = true;
         clearTimeout(debounce);
+        if (introTimeout) window.clearTimeout(introTimeout);
         cancelAnimationFrame(animationFrame);
+        disposeHover?.();
+        disposeAnimations?.();
+        clearCharTimelines();
+        const workTrigger = ScrollTrigger.getById("work");
+        ScrollTrigger.getAll().forEach((trigger) => {
+          if (trigger !== workTrigger) {
+            trigger.kill();
+          }
+        });
         scene.clear();
         renderer.dispose();
-        window.removeEventListener("resize", () =>
-          handleResize(renderer, camera, canvasDiv, character!)
-        );
-        if (canvasDiv.current) {
+        window.removeEventListener("resize", onResize);
+        if (canvasDiv.current?.contains(renderer.domElement)) {
           canvasDiv.current.removeChild(renderer.domElement);
         }
+        document.removeEventListener("mousemove", onMouseMove);
         if (landingDiv) {
-          document.removeEventListener("mousemove", onMouseMove);
           landingDiv.removeEventListener("touchstart", onTouchStart);
           landingDiv.removeEventListener("touchend", onTouchEnd);
+          landingDiv.removeEventListener("touchmove", onTouchMoveEvent);
         }
       };
     }
