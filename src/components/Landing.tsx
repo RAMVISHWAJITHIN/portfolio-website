@@ -33,7 +33,7 @@ const Landing = ({ children }: PropsWithChildren) => {
           <div className="mobile-photo">
             <img
               src="/images/profile.jpeg"
-              alt="Redoyanul Haque"
+              alt="Ramvishwajithin Porandla"
               loading="eager"
               fetchPriority="high"
               decoding="async"
