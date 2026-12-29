@@ -27,6 +27,8 @@ function chatApiPlugin(): Plugin {
       handler: (
         req: {
           method?: string;
+          headers?: Record<string, string | string[] | undefined>;
+          socket?: { remoteAddress?: string };
           on: (event: string, listener: (...args: unknown[]) => void) => void;
         },
         res: {
@@ -44,7 +46,12 @@ function chatApiPlugin(): Plugin {
         // @ts-expect-error The existing Vercel handler is authored as plain JavaScript.
         const chatModule = (await import("./api/chat.js")) as {
           default: (
-            request: { method?: string; body: unknown },
+            request: {
+              method?: string;
+              body: unknown;
+              headers?: Record<string, string | string[] | undefined>;
+              socket?: { remoteAddress?: string };
+            },
             response: {
               status: (code: number) => unknown;
               json: (payload: unknown) => unknown;
@@ -68,6 +75,8 @@ function chatApiPlugin(): Plugin {
           {
             method: req.method,
             body,
+            headers: req.headers || {},
+            socket: req.socket,
           },
           vercelRes
         );

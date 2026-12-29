@@ -37,7 +37,7 @@ These behaviors are implemented in the current routes, components, and API handl
 - **Smooth scrolling** with Lenis on the home page, plus a custom cursor on pointer devices.
 - **All works page (`/myworks`)** listing every project from `src/config.ts`, with cards linking to each project URL.
 - **Chess page (`/chess`)** where the visitor plays White against an in-browser engine. The board uses `chess.js` for rules and `/redoxchess.js` in a Web Worker. Controls include new game, undo, flip board, move history, captured pieces, and game status. `/play` redirects to `/chess`.
-- **AI chat assistant** opened from the navbar (“Try AI Bot”). The widget sends conversation history to `POST /api/chat`. `api/chat.js` calls Groq with model `openai/gpt-oss-20b` and requires `GROQ_API_KEY` on the server. The assistant persona is defined in `src/data/chatPrompt.ts`.
+- **AI chat assistant** opened from the navbar (“Try AI Bot”). The widget sends user and assistant history to `POST /api/chat`. The server validates that history, prepends the portfolio system prompt from `shared/chat.js`, and calls Groq with model `openai/gpt-oss-20b`. `GROQ_API_KEY` stays on the server.
 - **Appearance settings** for 25 color themes and 12 fonts. Choices persist in `localStorage` (`portfolio_theme`, `portfolio_font`) and are applied before first paint in `index.html`.
 - **Responsive navigation** with About / Work / Contact section links, a mobile menu, and navbar actions for chat, appearance, and chess.
 - **Vercel Analytics and Speed Insights** mounted in `src/App.tsx`.
@@ -107,7 +107,7 @@ The chat assistant needs a Groq API key. Create a `.env` file in the project roo
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Do not commit a real key. `vite.config.ts` reads `GROQ_API_KEY` from the environment and serves `POST /api/chat` during `npm run dev` and `npm run preview`. Without the key, `/api/chat` returns a server configuration error.
+Do not commit a real key. `vite.config.ts` reads `GROQ_API_KEY` from the environment and serves `POST /api/chat` during `npm run dev` and `npm run preview`. The local route uses the same validation and server-side system prompt as production. Without the key, `/api/chat` returns a server configuration error.
 
 Start the development server:
 

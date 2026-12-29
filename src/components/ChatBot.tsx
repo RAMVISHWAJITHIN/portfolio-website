@@ -1,6 +1,5 @@
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { HiOutlineChatBubbleLeftRight, HiOutlineXMark } from "react-icons/hi2";
-import { SYSTEM_PROMPT } from "../data/chatPrompt";
 import { useChatBot } from "../context/ChatBotProvider";
 import { ChatMessage, sendChatRequest } from "../utils/chatApi";
 import "./styles/ChatBot.css";
@@ -85,10 +84,7 @@ const ChatBot = () => {
     setIsLoading(true);
 
     try {
-      const reply = await sendChatRequest([
-        { role: "system", content: SYSTEM_PROMPT },
-        ...nextMessages.filter((message) => message.role !== "system"),
-      ]);
+      const reply = await sendChatRequest(nextMessages);
 
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
     } catch (error) {
