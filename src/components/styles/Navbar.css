@@ -406,3 +406,39 @@
 .navbar-action:focus-visible {
   outline: none;
 }
+
+.site-nav-links a,
+.site-nav-menu a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--textColor, #eae5ec);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.site-nav-links a:hover,
+.site-nav-links a:focus-visible,
+.site-nav-links a.is-active,
+.site-nav-menu a:hover,
+.site-nav-menu a:focus-visible,
+.site-nav-menu a.is-active {
+  color: var(--accentColor);
+  border: none;
+  background: color-mix(in srgb, var(--accentColor) 10%, transparent);
+  outline: none;
+  box-shadow: none;
+}
