@@ -1,0 +1,205 @@
+html:has(.mycareer-page),
+body:has(.mycareer-page) {
+  overflow: auto !important;
+  height: auto !important;
+}
+
+.mycareer-page {
+  min-height: 100vh;
+  background-color: var(--backgroundColor);
+  padding: 112px 40px 80px;
+  box-sizing: border-box;
+  color: var(--textColor, #eae5ec);
+}
+
+.mycareer-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.mycareer-page .back-button {
+  display: inline-block;
+  color: var(--accentColor);
+  text-decoration: none;
+  font-size: 16px;
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+  padding: 10px 20px;
+  border: 1px solid var(--accentColor);
+  border-radius: 30px;
+}
+
+.mycareer-page .back-button:hover {
+  background: var(--accentColor);
+  color: var(--accentContrast, #000);
+}
+
+.mycareer-header h1 {
+  font-size: 70px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: var(--textColor, #fff);
+}
+
+.mycareer-header h1 span {
+  color: var(--accentColor);
+}
+
+.mycareer-header p {
+  font-size: 18px;
+  color: var(--textSecondary, rgba(255, 255, 255, 0.6));
+}
+
+.mycareer-section {
+  max-width: 960px;
+  margin: 0 auto 56px;
+}
+
+.mycareer-section h2 {
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0 0 24px;
+  color: var(--textColor, #fff);
+}
+
+.mycareer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mycareer-card {
+  display: block;
+  color: inherit;
+  background: var(--surfaceColor, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--borderColor, rgba(255, 255, 255, 0.1));
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mycareer-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accentColor);
+  box-shadow: 0 20px 40px color-mix(in srgb, var(--accentColor) 18%, transparent);
+}
+
+.mycareer-card-number {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-size: 14px;
+  color: var(--accentColor);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--backgroundColor) 70%, transparent);
+  padding: 5px 12px;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+.mycareer-card-info {
+  padding: 28px 25px 25px 25px;
+  padding-top: 52px;
+}
+
+.mycareer-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.mycareer-card-info h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0;
+  color: var(--textColor, #fff);
+}
+
+.mycareer-card-period {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--accentColor);
+  text-align: right;
+}
+
+.mycareer-card-company {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--accentColor);
+}
+
+.mycareer-card-badge {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border: 1px solid var(--accentColor);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--accentColor);
+}
+
+.mycareer-card-location {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--textSecondary, rgba(255, 255, 255, 0.55));
+}
+
+.mycareer-card-description {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--textSecondary, rgba(255, 255, 255, 0.75));
+}
+
+.mycareer-card-responsibilities {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  color: var(--textSecondary, rgba(255, 255, 255, 0.75));
+}
+
+.mycareer-card-responsibilities li {
+  margin-bottom: 6px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.mycareer-card-tech {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--textSecondary, rgba(255, 255, 255, 0.5));
+}
+
+@media only screen and (max-width: 768px) {
+  .mycareer-page {
+    padding: 100px 20px 60px;
+  }
+
+  .mycareer-header h1 {
+    font-size: 45px;
+  }
+
+  .mycareer-card-heading {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mycareer-card-period {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mycareer-card,
+  .mycareer-card:hover,
+  .mycareer-page .back-button {
+    transition: none;
+    transform: none;
+  }
+}

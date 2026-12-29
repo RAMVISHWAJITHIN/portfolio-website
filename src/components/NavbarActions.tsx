@@ -1,6 +1,7 @@
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
+  HiOutlineBriefcase,
   HiOutlineChatBubbleLeftRight,
   HiOutlineSwatch,
 } from "react-icons/hi2";
@@ -9,18 +10,22 @@ import { useAppearance } from "../context/AppearanceProvider";
 import { useChatBot } from "../context/ChatBotProvider";
 
 interface NavbarActionsProps {
+  showCareer?: boolean;
   showChess?: boolean;
   showLabels?: boolean;
   onAction?: () => void;
 }
 
 const NavbarActions = ({
+  showCareer = true,
   showChess = true,
   showLabels = true,
   onAction,
 }: NavbarActionsProps) => {
   const { openChat } = useChatBot();
   const { toggleSettings, isSettingsOpen } = useAppearance();
+  const { pathname } = useLocation();
+  const isCareerActive = pathname === "/mycareer";
 
   const handleChat = () => {
     openChat();
@@ -35,6 +40,20 @@ const NavbarActions = ({
 
   return (
     <div className={`navbar-actions ${showLabels ? "has-labels" : "is-compact"}`}>
+      {showCareer && (
+        <Link
+          to="/mycareer"
+          className={`navbar-action${isCareerActive ? " is-active" : ""}`}
+          aria-label="My Career"
+          aria-current={isCareerActive ? "page" : undefined}
+          data-cursor="disable"
+          onClick={onAction}
+        >
+          <HiOutlineBriefcase aria-hidden="true" />
+          <span>My Career</span>
+        </Link>
+      )}
+
       <button
         type="button"
         className="navbar-action"
