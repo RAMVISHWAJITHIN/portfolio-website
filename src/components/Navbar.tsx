@@ -282,7 +282,7 @@ const Navbar = () => {
               <NavbarActions />
             </div>
             <div className="site-nav-mobile-actions">
-              <NavbarActions showLabels={false} />
+              <NavbarActions showLabels={false} showCareer={false} />
             </div>
             <button
               ref={toggleRef}

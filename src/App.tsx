@@ -7,6 +7,7 @@ import "./App.css";
 const CharacterModel = lazy(() => import("./components/Character"));
 const MainContainer = lazy(() => import("./components/MainContainer"));
 const MyWorks = lazy(() => import("./pages/MyWorks"));
+const MyCareer = lazy(() => import("./pages/MyCareer"));
 const Play = lazy(() => import("./pages/Play"));
 const ChessPage = lazy(() => import("./pages/Chess"));
 const ChatBot = lazy(() => import("./components/ChatBot"));
@@ -42,6 +43,14 @@ const App = () => {
             element={
               <Suspense fallback={<div>Loading...</div>}>
                 <MyWorks />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/mycareer"
+            element={
+              <Suspense fallback={<div>Loading...</div>}>
+                <MyCareer />
               </Suspense>
             }
           />
