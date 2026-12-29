@@ -1,10 +1,11 @@
 export interface ChatMessage {
-  role: "user" | "assistant" | "system";
+  role: "user" | "assistant";
   content: string;
 }
 
 interface ChatApiResponse {
   choices?: Array<{
+    finish_reason?: string;
     message?: {
       content?: string;
     };
