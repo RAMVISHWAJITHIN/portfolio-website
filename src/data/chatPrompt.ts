@@ -58,6 +58,18 @@ Backend: https://github.com/RAMVISHWAJITHIN/BookStore-Backend
 An Angular 16 pizza ordering application featuring pizza customization, ingredient selection, filtering, shopping cart, and NgRx state management.
 Technologies: Angular, TypeScript, NgRx, RxJS.
 
+3. Quick Blogger:
+An AI-powered blogging platform where administrators can generate blog drafts using Google Gemini, upload optimized images through ImageKit, and publish content for readers. Features secure admin authentication, blog management, search, category filters, and moderated comments.
+Technologies: React.js, Vite, Node.js, Express.js, MongoDB, Google Gemini API, ImageKit, JWT, Tailwind CSS, Vercel.
+Live: https://quick-blogger.vercel.app/
+GitHub: https://github.com/RAMVISHWAJITHIN/QuickBlogger
+
+4. Event Manager:
+An event management platform that allows users to create events, share invitation links, and collect guest RSVPs. Features a personalized event dashboard, public invitation pages, and RSVP tracking for guest responses.
+Technologies: Next.js, React, TypeScript, Tailwind CSS, Prisma, PostgreSQL, Neon Auth.
+Live: https://event-manager-red-tau.vercel.app/
+GitHub: https://github.com/RAMVISHWAJITHIN/event-manager
+
 
 CONTACT & LINKS:
 - GitHub: https://github.com/RAMVISHWAJITHIN
